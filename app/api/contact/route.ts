@@ -76,10 +76,11 @@ export async function POST(request: Request) {
 
     if (error) {
       logError("resend", error);
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      // Provider details stay in the log; the client only needs to know it failed.
+      return NextResponse.json({ error: "Could not send message" }, { status: 502 });
     }
 
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true, id: data?.id });
   } catch (error) {
     logError("contact", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
