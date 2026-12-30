@@ -8,7 +8,7 @@ Personal site built with Next.js 16 (App Router), bilingual (es/en) and statical
 - **Static content in TypeScript** (`lib/data/`). No CMS or database: Payload and MongoDB were removed in July 2026.
 - **Spacehole** as the color system: six flavors (four dark, two light) selectable on the site.
 - **Shiki** highlights snippets once on the server, with all six themes at once.
-- **Contact form**: Cloudflare Turnstile + Resend at `app/(site)/api/contact` (the only dynamic route).
+- **Contact form**: Cloudflare Turnstile + Resend at `app/api/contact` (the only dynamic route).
 - **Analytics**: Umami (Cloud, free plan), served from the site's own domain. See [Metrics](#metrics).
 - **Biome** for linting and formatting.
 
@@ -57,7 +57,7 @@ Every page lives under a locale prefix, `/en` or `/es`, and is prerendered for b
 
 ## Themes (Spacehole)
 
-- `app/(site)/spacehole.css` is **generated** from `palette/tokens.json` in the Spacehole repo. Don't edit it by hand.
+- `app/[locale]/spacehole.css` is **generated** from `palette/tokens.json` in the Spacehole repo. Don't edit it by hand.
 - `themes/*.json` are the same themes published to the VS Code Marketplace / Open VSX; Shiki uses them directly.
 - `lib/flavors.ts` duplicates the color swatches for the picker only. If the palette changes, regenerate the CSS and update that list.
 
