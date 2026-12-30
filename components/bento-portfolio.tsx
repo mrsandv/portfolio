@@ -48,13 +48,15 @@ export function BentoPortfolio({
         <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
           <motion.div
             {...cellEntrance(0)}
-            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-8 shadow-sm md:col-span-4"
+            className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm md:col-span-4 md:flex-row md:items-center md:p-8"
           >
             <div className="rounded-xl bg-primary/10 p-3 text-primary">
               <Layers className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-3xl font-black tracking-tight text-foreground">{sectionTitle}</h2>
+              <h2 className="text-2xl font-black tracking-tight text-foreground md:text-3xl">
+                {sectionTitle}
+              </h2>
               <p className="text-muted-foreground">{sectionDescription}</p>
             </div>
           </motion.div>
@@ -222,7 +224,7 @@ function ProjectMedia({
           <span>{t.labels.snippet}</span>
         </div>
         <div
-          className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0"
+          className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0 max-md:[&_pre]:whitespace-pre-wrap max-md:[&_pre]:break-all"
           dangerouslySetInnerHTML={{ __html: project.codeHtml }}
         />
         {project.output && (
@@ -264,7 +266,7 @@ function ProjectMedia({
             <span>{t.labels.install}</span>
           </div>
           <div
-            className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0"
+            className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0 max-md:[&_pre]:whitespace-pre-wrap max-md:[&_pre]:break-all"
             dangerouslySetInnerHTML={{ __html: project.cliHtml }}
           />
         </div>
@@ -291,7 +293,7 @@ function ProjectMedia({
             <span>{t.labels.install}</span>
           </div>
           <div
-            className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0"
+            className="overflow-x-auto p-4 text-[12px] leading-relaxed [&_pre]:!bg-transparent [&_pre]:!p-0 max-md:[&_pre]:whitespace-pre-wrap max-md:[&_pre]:break-all"
             dangerouslySetInnerHTML={{ __html: project.cliHtml }}
           />
         </div>

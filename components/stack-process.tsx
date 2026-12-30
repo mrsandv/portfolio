@@ -8,6 +8,16 @@ import { resolveStackIcon, type StackItem } from "@/lib/stack";
 import { translations } from "@/lib/translations";
 import type { MethodologyStep, SiteSettings } from "@/lib/types";
 
+/**
+ * Brand colors near black (Next.js, Vercel, Express, Rust) vanish on the dark
+ * flavors, so those icons fall back to the theme's foreground color.
+ */
+function iconColor(hex: string): string | undefined {
+  const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255);
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.15 ? undefined : `#${hex}`;
+}
+
 function Stack({ items, title }: { items: StackItem[]; title?: string }) {
   const language = useLocale();
   const t = translations[language].stack;
@@ -19,7 +29,7 @@ function Stack({ items, title }: { items: StackItem[]; title?: string }) {
       </motion.div>
 
       {items.length > 0 ? (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
           {items.map((item, index) => {
             const icon = resolveStackIcon(item.slug);
             if (!icon) return null;
@@ -27,14 +37,14 @@ function Stack({ items, title }: { items: StackItem[]; title?: string }) {
               <motion.div
                 key={item.slug}
                 {...cellEntrance(0.05 + index * 0.05)}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/40"
+                className="group flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-2 py-4 shadow-sm transition-all hover:border-primary/40 md:p-6"
               >
                 <div
-                  style={{ color: `#${icon.hex}` }}
-                  className="mb-3 h-8 w-8 transition-transform group-hover:scale-110 [&_svg]:h-full [&_svg]:w-full [&_path]:fill-current [&_text]:fill-current"
+                  style={{ color: iconColor(icon.hex) }}
+                  className="mb-3 h-7 w-7 text-foreground transition-transform md:h-8 md:w-8 group-hover:scale-110 [&_svg]:h-full [&_svg]:w-full [&_path]:fill-current [&_text]:fill-current"
                   dangerouslySetInnerHTML={{ __html: icon.svg }}
                 />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <span className="text-center font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground md:text-xs">
                   {item.name}
                 </span>
               </motion.div>
