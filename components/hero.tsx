@@ -35,10 +35,10 @@ export function Hero({ settings }: { settings: SiteSettings | null }) {
 
   return (
     <section className="relative px-6 pt-28 pb-12 md:pt-32">
-      <div className="mx-auto grid max-w-7xl auto-rows-[minmax(140px,auto)] grid-cols-1 gap-3 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl auto-rows-[minmax(120px,auto)] grid-cols-2 gap-3 md:auto-rows-[minmax(140px,auto)] md:grid-cols-4">
         <motion.div
           {...cellEntrance(0)}
-          className="rounded-2xl border border-border bg-card p-8 shadow-sm md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-2 md:p-12"
+          className="max-md:col-span-2 rounded-2xl border border-border bg-card p-8 shadow-sm md:col-start-1 md:col-end-4 md:row-start-1 md:row-end-2 md:p-12"
         >
           <h1 className="text-balance text-4xl font-black leading-[0.95] tracking-tight text-foreground md:text-6xl lg:text-7xl">
             {title} <span className="text-accent">{titleAccent}</span>
@@ -53,7 +53,7 @@ export function Hero({ settings }: { settings: SiteSettings | null }) {
 
         <motion.div
           {...cellEntrance(0.05)}
-          className="group/avatar relative overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm md:col-start-4 md:row-start-1 md:row-end-3"
+          className="group/avatar relative overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm max-md:col-span-2 md:col-start-4 md:row-start-1 md:row-end-3"
         >
           {profileLink ? (
             <a
@@ -75,7 +75,7 @@ export function Hero({ settings }: { settings: SiteSettings | null }) {
 
         <motion.div
           {...cellEntrance(0.1)}
-          className="flex flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm md:col-start-1 md:row-start-2"
+          className="flex flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm max-md:col-span-2 md:col-start-1 md:row-start-2"
         >
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
